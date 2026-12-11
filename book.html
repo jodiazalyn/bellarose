@@ -477,7 +477,7 @@ const flash=[["Night butterfly",'<path d="M50 30v44" stroke-width="3"/><path d="
 ["Moon phases",'<circle cx="50" cy="50" r="9"/><path d="M26 41a9 9 0 1 0 0 18 12 12 0 0 1 0-18zM74 41a9 9 0 1 1 0 18 12 12 0 0 0 0-18z"/><path d="M12 44a6 6 0 1 0 0 12M88 44a6 6 0 1 1 0 12"/><path d="M50 26v-6M50 80v-6"/>'],
 ["Coiled snake",'<path d="M30 78c-14-6-12-24 4-24h30c14 0 14-16 0-16H40c-12 0-12-14 0-14h22"/><path d="M62 24l10-4-4 9z"/><circle cx="64" cy="23" r="1.5"/><path d="M30 78c10 4 26 2 34-4"/>']];;
 /* ---------- tattoo booking ---------- */
-const BOOK_EMAIL='mgmt@millioncrownsmusic.com';
+const BOOK_EMAIL='isabelladeroo57@gmail.com';
 const B={mode:'tattoo',cfmt:'Video call',ctopic:'',kind:'flash',flash:null,place:'',size:3,style:'Black and grey',time:'Afternoon',files:[]};
 const flashSvg=i=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${flash[i][1]}</svg>`;
 $('picks').innerHTML=flash.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${flashSvg(i)}${esc(f[0])}</button>`).join('');
