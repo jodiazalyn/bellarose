@@ -374,10 +374,15 @@ html.lock{overflow:hidden}
 .modes button{min-width:0}
 .top .pill{flex:none}
 @media(max-width:430px){.top .pill .bk{display:none}}
+
+/* emblem logo */
+.nbrand,.top .wm{display:inline-flex;align-items:center;gap:8px}
+.nbrand .emb,.top .wm .emb{height:44px;width:auto;display:block;margin:-6px 0}
+@media(max-width:760px){.nbrand .emb,.top .wm .emb{height:36px;margin:-4px 0}}
 </style>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#FBE3E4"></head>
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#FBE3E4"></head>
 <body>
-<header class="top"><a class="wm" href="index.html" aria-label="BellaRose home">BellaRose</a><a class="pill" href="index.html#ink">&#8592; Back<span class="bk"> to Tats by Bella</span></a></header>
+<header class="top"><a class="wm" href="index.html" aria-label="BellaRose home"><picture><source srcset="logo-emblem.webp" type="image/webp"><img class="emb" src="logo-emblem.png" alt="" width="63" height="66" decoding="async"></picture><span>BellaRose</span></a><a class="pill" href="index.html#ink">&#8592; Back<span class="bk"> to Tats by Bella</span></a></header>
 <section class="band bhero"><div class="in">
   <h1>Book with me</h1>
   <p>A tattoo appointment, or a consultation first. One step at a time. I read every request and reply with pricing, a deposit link and open dates.</p>
