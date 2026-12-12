@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:default;background:none;border:0;paddin
 .topnav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);color:#C40000;background:rgba(253,238,241,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:500;transition:background .35s,box-shadow .35s,color .35s}
 .night~* .topnav,.topnav.dk{color:#C40000}
 .topnav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:#C40000}
-.nbrand{font:800 20px/1 Syne,sans-serif;letter-spacing:-.03em;text-decoration:none;color:#C40000;flex:none;opacity:0;width:0;overflow:hidden;transition:opacity .35s,width .35s}
+.nbrand{font:800 20px/1 Syne,sans-serif;letter-spacing:-.03em;text-decoration:none;color:#C40000;flex:none;white-space:nowrap}
 .topnav.solid .nbrand{opacity:1;width:auto}
 .nlinks{display:flex;gap:4px 6px;margin:0 auto;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent)}
 .nlinks::-webkit-scrollbar{display:none}
@@ -485,7 +485,7 @@ html.lock{overflow:hidden}
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#FBE3E4"></head>
 <body>
 
-<nav class="topnav" id="topnav" aria-label="Sections">
+<nav class="topnav solid" id="topnav" aria-label="Sections">
   <a class="nbrand" href="#home">BellaRose</a>
   <div class="nlinks" id="nlinks"><a href="#about">About me</a><a href="#thisorthat">This or that</a><a href="#listening">Song memories</a><a href="#favorites">Favorite songs</a><a href="#videos">Videos</a><a href="#ink">Tats by Bella</a><a href="#selfcare">Self care</a><a href="#journal">Journal</a></div>
 </nav>
@@ -1061,7 +1061,6 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},
 
 /* ---------- sticky header: solid after the hero top, highlights current section ---------- */
 {const nav=$('topnav'),nl=$('nlinks');
-const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 nav.classList.toggle('dk',hero.classList.contains('night'));
 const ids=[...nl.querySelectorAll('a')].map(a=>a.getAttribute('href').slice(1));
 const secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
