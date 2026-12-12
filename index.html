@@ -523,7 +523,6 @@ html.lock{overflow:hidden}
   </div>
   <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="About me photos"></div>
   <div class="in"><div class="ddots" id="ddots"></div>
-    <div class="fillbar"><button class="pill" id="copyAns">Copy my answers</button><span class="note" id="copyMsg">Bella: tap a caption to write your answer, and use + photo to try a picture. Answers stay in this browser until you copy them.</span></div>
   </div>
 </section>
 
@@ -732,8 +731,6 @@ addEventListener('pointermove',e=>{if(dragX===null)return;const d=e.clientX-drag
 addEventListener('pointerup',e=>{if(dragX===null)return;const d=e.clientX-dragX;dragX=null;deck.style.scrollSnapType='';if(moved)goTo(acur+(d<-60?1:d>60?-1:0))});
 deck.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false}},true);
 mark(0);requestAnimationFrame(()=>goTo(0));
-$('copyAns').addEventListener('click',async()=>{const txt=cardsData.map(c=>`${c.lab}: ${deckAns[c.k]||''}`).join('\n');
-try{await navigator.clipboard.writeText(txt);$('copyMsg').textContent='Copied. Paste it into a text to Jodi.'}catch(e){$('copyMsg').textContent='Copy was blocked here. Select the text and copy it by hand.'}});
 const diary=[
 {"song": "Simple Man", "artist": "Lynyrd Skynyrd", "when": "I was 14", "where": "His bedroom, with my grandma", "memory": "My grandpa never got tired of this song. He listened to it growing up, and when I was 14 he showed it to me in his bedroom, with my grandma there. Now every time my grandma hears it, she gets emotional, because it reminds her of him. It reminds me of him too.", "pal": ["#8a7cf0", "#3cc7b8"]},
 {"song": "Rolling in the Deep", "artist": "Adele", "when": "I was 10, in fifth grade", "where": "On the school stage in Austin", "memory": "This is the song that helped me understand, at a young age, that I was going to pursue singing. I sang it at my fifth grade talent show and won first place. It was shocking and left me speechless. That's how I learned I actually had talent.", "pal": ["#f3a8dc", "#7d89ea"]},
