@@ -481,6 +481,25 @@ html.lock{overflow:hidden}
 .mcm img{display:block;width:clamp(120px,14vw,170px);height:auto}
 .foot .mail{display:inline-block;font-weight:700}
 @media(max-width:900px) and (min-width:761px){.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot .brand{grid-column:1/-1}}
+
+/* phone polish */
+@media(max-width:760px){
+.band{padding-block:44px}
+.dnav{display:none}
+.ahead{margin-bottom:0}
+.deck{padding-top:20px;padding-bottom:28px}
+.totg{gap:20px}
+.pat{order:2;max-width:200px;justify-self:center;border-radius:20px}
+#cards{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * max(5vw,16px));padding:4px max(5vw,16px) 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+#cards::-webkit-scrollbar{display:none}
+#cards>*{flex:0 0 82%;scroll-snap-align:center;min-width:0}
+.tt{max-width:280px;justify-self:center}
+.garden{max-width:260px;margin:8px auto 0;display:block}
+.tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px)}
+.tags::-webkit-scrollbar{display:none}
+.tag{flex:none}
+.mine .loop{display:none}
+}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#FBE3E4"></head>
 <body>
@@ -591,7 +610,7 @@ html.lock{overflow:hidden}
         <div class="vbar">
           <button class="pill" id="vplay">Pause</button>
           <span id="vstyles"></span>
-          <span class="up"><input type="file" id="vfile" accept="video/*"><label class="pill" for="vfile">Preview a video file</label></span>
+          
           <button class="pill" id="vback" hidden>Back to visualizer</button>
         </div>
         <div class="vt"><h3 id="vtitle"></h3><span class="pill soon" id="vlink">Coming soon to YouTube</span></div>
@@ -906,7 +925,8 @@ $('tt').innerHTML=`<polygon points="210,40 400,150 210,260 20,150" fill="${reds[
 {const tt=$('tt');tt.classList.add('spinning');$('led').setAttribute('opacity','1');$('label').setAttribute('fill',favPal[0][0]);$('cue').textContent='Spinning now: '+favs[0][0]+', '+favs[0][1]+'. Tap a song to change the record.'}
 $('favs').innerHTML=favs.map((f,i)=>`<li data-i="${i}"><button class="row" data-i="${i}" aria-label="Put ${esc(f[0])} on the turntable"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b>${esc(f[0])}</b><small>${esc(f[1])}</small></span></button><a href="${sp(f[0]+' '+f[1])}">Spotify</a></li>`).join('');
 $('favs').firstElementChild.classList.add('on');
-$('mine').outerHTML=["Timeless","Don't Come Back","Forget"].map(t=>`<a class="chip" href="${sp('BellaRose '+t)}">${esc(t)}</a>`).join('');
+$('mine').outerHTML=["Timeless","Don't Come Back","Forget"].map((t,i)=>`<button class="chip" type="button" data-play="${i}">${esc(t)}</button>`).join('');
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{const d=$('dots').children[+b.dataset.play];if(d)d.click();$('home').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 $('favs').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const i=+b.dataset.i,f=favs[i],tt=$('tt');
 document.querySelectorAll('#favs li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));
 tt.classList.remove('spinning');$('led').setAttribute('opacity','.3');
@@ -928,7 +948,7 @@ const showCanvas=()=>{const v=$('vv');v.pause();v.hidden=true;$('vback').hidden=
 $('vlist').addEventListener('click',e=>{const b=e.target.closest('.vcard');if(b)vsel(+b.dataset.i)});
 $('vstyles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vst=b.dataset.s;vstyle()}});
 $('vplay').addEventListener('click',()=>{vplay=!vplay;$('vplay').textContent=vplay?'Pause':'Play'});
-$('vfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('vstyles').hidden=true;$('vplay').hidden=true;if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);const v=$('vv');v.src=vurl;v.hidden=false;$('vcv').hidden=true;$('vback').hidden=false;$('vtitle').textContent=f.name;$('vnote').textContent='Previewing a file from this device. Nothing is uploaded.';v.play().catch(()=>{})});
+$('vfile')?.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('vstyles').hidden=true;$('vplay').hidden=true;if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);const v=$('vv');v.src=vurl;v.hidden=false;$('vcv').hidden=true;$('vback').hidden=false;$('vtitle').textContent=f.name;$('vnote').textContent='Previewing a file from this device. Nothing is uploaded.';v.play().catch(()=>{})});
 $('vback').addEventListener('click',()=>vsel(vi));
 $('vv').addEventListener('error',()=>{if(vids[vi].src){$('vnote').textContent='The video could not load here.'}});
 const scr=$('screen');
