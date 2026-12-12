@@ -652,14 +652,14 @@ html.lock{overflow:hidden}
     <h2>Journal</h2>
     <div class="tags" id="tags"></div>
     <div class="posts" id="posts"></div>
-    <p class="note" style="margin-top:24px">This or that picks and journal posts are sample content until Bella's own go in.</p>
+    <p class="note" style="margin-top:24px">This or that picks are sample content until Bella's own go in.</p>
   </div>
 </section>
 
 <footer class="band">
   <div class="in foot">
     <div class="brand"><div class="name">BellaRose</div><p style="margin-top:16px">Thanks for listening with me.</p></div>
-    <div><h3>Follow</h3><a href="https://www.instagram.com/bellaberry.1/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/">TikTok</a></div>
+    <div><h3>Follow</h3><a href="https://www.instagram.com/bellaberry.1/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@bella._.deroo" target="_blank" rel="noopener">TikTok</a></div>
     <div><h3>Management</h3><a class="mcm" href="https://millioncrownsmusic.com/" aria-label="Million Crowns Music website"><img src="mcm-logo.png" alt="Million Crowns Music" width="170" height="117"></a><a href="https://millioncrownsmusic.com/">millioncrownsmusic.com</a><a class="mail" href="mailto:mgmt@millioncrownsmusic.com">mgmt@millioncrownsmusic.com</a></div>
   </div>
 </footer>
@@ -1102,10 +1102,7 @@ const cprog=()=>{$('cprog').textContent=done.length===rit.length?'All five done.
 $('rit').addEventListener('change',e=>{const i=+e.target.dataset.i;done=e.target.checked?[...done,i]:done.filter(x=>x!==i);store.set('care',done);$('bl'+i).classList.toggle('on',e.target.checked);cprog()});
 
 /* ---------- journal ---------- */
-const posts=[{tag:"Self care",d:"Dec 11, 2026",t:"My reset day routine",x:"Water, a little run, a shower, and a healthy meal. That's how I reset.",b:"A reset for me is drinking a lot of water, going for a little run, showering, and doing my skincare routine after my shower, then eating a healthy meal and staying productive throughout the day as much as possible. Most of the week, I follow through with this routine. Some other days I just relax and sit around with family, or work on my music on my couch."},
-{tag:"Music",d:"Nov 20, 2026",t:"Why every song I write ends up sad",x:"I tried to write a happy song last week. It lasted one verse.",b:"Somewhere in the second verse the car breaks down, the person leaves, and it's raining. I think heartbreak is just where my melodies feel at home. I'm learning to stop fighting it."},
-{tag:"Favorites",d:"Nov 6, 2026",t:"Five things I'm obsessed with right now",x:"A crystal ring, a car, a candle, a song, and a very specific shade of pink.",b:"The ring was a thrift find. The car is still a dream. The candle smells like smoke and roses. The song is on this page twice already. The pink is the one on this website."},
-{tag:"Behind the scenes",d:"Oct 29, 2026",t:"Drawing the art for Timeless",x:"How a butterfly sketch turned into the single cover.",b:"It started as flash I drew for myself. I kept redrawing the wings with sharper edges until it felt like the song. Then it ended up on my arm, too."}];
+const posts=[{"tag": "Self care", "d": "Dec 10, 2026", "t": "My reset day routine", "x": "Water, a little run, a shower, and a healthy meal. That's how I reset.", "b": "A reset for me is drinking a lot of water, going for a little run, showering, and doing my skincare routine after my shower, then eating a healthy meal and staying productive throughout the day as much as I can. Most of the week, I follow through with this routine. Some days I just relax and sit around with family, or work on my music on my couch."}, {"tag": "Favorites", "d": "Dec 10, 2026", "t": "What I'm into right now", "x": "New pop, a little R&B, and all the clothes in the world.", "b": "Lately I'm mainly into music, listening to new stuff to update the genres on my playlist. A lot of pop and some R&B: more Miley Cyrus and Grimes, plus Post Malone and Justin Bieber. And I'm always into all the clothes in the world."}, {"tag": "Music", "d": "Dec 6, 2026", "t": "My songs are my artwork", "x": "Singing calms me in a way I don't understand. It's how the anger and sadness get out.", "b": "To me, my songs are artwork. When I sing, it calms me in a way I don't understand. If I'm mad or sad, I just sing in my living room and let it all out in my singing."}, {"tag": "Behind the scenes", "d": "Nov 2026", "t": "The words came to me instantly", "x": "The words for \"Real Or Not\" came to me instantly, right when my team was ready to produce it.", "b": "Pretty recently, I made a song called \"Real Or Not.\" When I was first making it, the words came to me instantly. Everyone on my team was already getting everything ready for the song to be produced, so having the words come that fast made it all come together."}];
 const tags=["All",...new Set(posts.map(p=>p.tag))];let tg="All";
 const drawPosts=()=>{$('tags').innerHTML=tags.map(t=>`<button class="tag" aria-pressed="${t===tg}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
 $('posts').innerHTML=posts.filter(p=>tg==="All"||p.tag===tg).map((p,i)=>`<article class="post" style="animation-delay:${i*80}ms"><div class="meta">${esc(p.tag)}, ${esc(p.d)}</div><h3>${esc(p.t)}</h3><p style="margin:6px 0 0">${esc(p.x)}</p><details><summary><span class="rm">Read more</span><span class="rl">Read less</span></summary><p>${esc(p.b)}</p></details></article>`).join('')};
