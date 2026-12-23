@@ -720,11 +720,11 @@ const cardsData=[
 {k:'listen',lab:'Favorite way to listen',ph:'In the car, headphones, vinyl...',st:'film',sc:'car',rot:-2,img:'about/listen.jpg'},
 {k:'artist',lab:'The artist I always come back to',ph:'The one I never skip',st:'print',sc:'vinyl',rot:5,img:'about/artist.jpg'},
 {k:'obsession',lab:'Current obsession',ph:'Anything goes',st:'taped',sc:'crystal',rot:-4,img:'about/obsession.jpg'},
-{k:'surprised',lab:'People are surprised that I',ph:'Fill in the rest',st:'polaroid',sc:'portrait2',rot:2,img:'about/surprised.jpg'},
+{k:'surprised',lab:'People are surprised that',ph:'Fill in the rest',st:'polaroid',sc:'portrait2',rot:2,img:'about/surprised.jpg'},
 {k:'love',lab:'Things I love',ph:'A few things, separated by commas',st:'film',sc:'butterfly',rot:-3,img:'about/love.jpg'},
-{k:'hate',lab:"Things I can't stand",ph:'A few things, separated by commas',st:'print',sc:'dagger',rot:4,img:'about/hate.jpg'}];
-const DECK_DEFAULT={intro:"I'm an Aquarius, I like dancing, and doing everything you see on this website!",from:"Austin, Texas",concert:"I've never been to one...",repeat:"Over Now, by Post Malone",listen:"In a car",artist:"Adele",obsession:"Music (just music)",surprised:"Get up...",love:"Sleep, family, singing, Jodi",hate:"Jodi, mean people, \"you're sensitive\""};
-const deckAns=Object.assign({},DECK_DEFAULT,store.get('deck',null)||(()=>{const o=store.get('answers',{}),m={intro:o.about,from:o.fact0,concert:o.fact1,repeat:o.fact2,listen:o.fact3,artist:o.fact4,obsession:o.fact5,surprised:o.fact6,
+{k:'hate',lab:"Things I don't like",ph:'A few things, separated by commas',st:'print',sc:'dagger',rot:4,img:'about/hate.jpg'}];
+const DECK_DEFAULT={intro:"I'm an Aquarius, I like dancing, and doing everything you see on this website!",from:"Austin, Texas",concert:"I've never been to one...",repeat:"Over Now, by Post Malone",listen:"In a car",artist:"Adele",obsession:"Music (just music)",surprised:"I do anything",love:"Sleep, family, singing",hate:"Mean people"};
+const deckAns=Object.assign({},DECK_DEFAULT,store.get('deck2',null)||(()=>{const o=store.get('answers',{}),m={intro:o.about,from:o.fact0,concert:o.fact1,repeat:o.fact2,listen:o.fact3,artist:o.fact4,obsession:o.fact5,surprised:o.fact6,
 love:[1,2,3,4,5].map(i=>o['like'+i]).filter(Boolean).join(', '),hate:[1,2,3,4,5].map(i=>o['dis'+i]).filter(Boolean).join(', ')};Object.keys(m).forEach(k=>{if(!m[k])delete m[k]});return m})());
 const PAL={portrait:['#f7a8c8','#3a3f9e'],city:['#ffb3c7','#2a3080'],stage:['#141a4d','#e889d0'],headphones:['#c9b6f2','#3b2b52'],car:['#080c2e','#e07ccc'],vinyl:['#ffd39a','#8e3527'],crystal:['#0b1036','#f3a8dc'],portrait2:['#9fc9e8','#2b3f6b'],butterfly:['#cdeedd','#2f7f72'],dagger:['#f3e6d3','#141a4d']};
 const motif={
@@ -743,7 +743,7 @@ const deck=$('deck');
 deck.innerHTML=cardsData.map((c,i)=>`<figure class="card s-${c.st}" data-i="${i}" style="--r:${c.rot}deg" aria-roledescription="slide" aria-label="${i+1} of ${cardsData.length}: ${esc(c.lab)}"><div class="shot"${c.img?' style="aspect-ratio:4/5"':''}>${shotSvg(c)}</div><figcaption class="cap"><span class="lab">${esc(c.lab)}</span><span class="ans" contenteditable="true" role="textbox" aria-label="${esc(c.lab)}" data-k="${c.k}" data-ph="${esc(c.ph)}"></span></figcaption></figure>`).join('');
 const cardEls=[...deck.children];let acur=0;
 cardsData.forEach((c,i)=>{const el=cardEls[i],ans=el.querySelector('.ans');if(deckAns[c.k])ans.textContent=deckAns[c.k];
-ans.addEventListener('input',()=>{deckAns[c.k]=ans.textContent.trim();store.set('deck',deckAns)});
+ans.addEventListener('input',()=>{deckAns[c.k]=ans.textContent.trim();store.set('deck2',deckAns)});
 ans.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
 const setImg=src=>{let im=el.querySelector('.shot img');if(!im){im=new Image();im.alt=c.lab;el.querySelector('.shot').prepend(im)}im.src=src;const sv=el.querySelector('.shot svg');if(sv)sv.style.display='none'};
 let local=null;try{local=localStorage.getItem('br-img-'+c.k)}catch(e){}
